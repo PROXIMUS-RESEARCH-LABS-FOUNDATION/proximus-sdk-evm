@@ -1,0 +1,253 @@
+{
+  "cases": [
+    {
+      "name": "fixture_001",
+      "input": {
+        "request_id": "fixture_001",
+        "origin": "https://merchant.example",
+        "chain_id": "1",
+        "transaction": {
+          "from": "0x1111111111111111111111111111111111111111",
+          "to": "0x2222222222222222222222222222222222222222",
+          "value": "0x1",
+          "gas": "0x5208",
+          "maxFeePerGas": "0xa",
+          "maxPriorityFeePerGas": "0x1"
+        }
+      },
+      "expected": {
+        "request_id": "fixture_001",
+        "origin": "https://merchant.example",
+        "network": "evm",
+        "action_type": "wallet_approval",
+        "account": "0x1111111111111111111111111111111111111111",
+        "payload": {
+          "transaction": {
+            "from": "0x1111111111111111111111111111111111111111",
+            "to": "0x2222222222222222222222222222222222222222",
+            "value": "0x1",
+            "gas": "0x5208",
+            "maxFeePerGas": "0xa",
+            "maxPriorityFeePerGas": "0x1"
+          }
+        },
+        "context": {
+          "chain_id": "1"
+        }
+      }
+    },
+    {
+      "name": "deploy_01",
+      "input": {
+        "request_id": "deploy_01",
+        "origin": "https://merchant.example",
+        "chain_id": "9007199254740993",
+        "transaction": {
+          "from": "0x1111111111111111111111111111111111111111",
+          "data": "0x60016000",
+          "gasPrice": "0x1"
+        }
+      },
+      "expected": {
+        "request_id": "deploy_01",
+        "origin": "https://merchant.example",
+        "network": "evm",
+        "action_type": "wallet_approval",
+        "account": "0x1111111111111111111111111111111111111111",
+        "payload": {
+          "transaction": {
+            "from": "0x1111111111111111111111111111111111111111",
+            "data": "0x60016000",
+            "gasPrice": "0x1"
+          }
+        },
+        "context": {
+          "chain_id": "9007199254740993"
+        }
+      }
+    },
+    {
+      "name": "personal_sign",
+      "input": {
+        "request_id": "personal_sign",
+        "origin": "https://merchant.example",
+        "chain_id": "1",
+        "account": "0x1111111111111111111111111111111111111111",
+        "method": "personal_sign",
+        "message": "0x6869"
+      },
+      "signature": true,
+      "expected": {
+        "request_id": "personal_sign",
+        "origin": "https://merchant.example",
+        "network": "evm",
+        "action_type": "wallet_signature",
+        "account": "0x1111111111111111111111111111111111111111",
+        "payload": {
+          "method": "personal_sign",
+          "message": "0x6869"
+        },
+        "context": {
+          "chain_id": "1"
+        }
+      }
+    },
+    {
+      "name": "eth_signTypedData_v4",
+      "input": {
+        "request_id": "eth_signTypedData_v4",
+        "origin": "https://merchant.example",
+        "chain_id": "1",
+        "account": "0x1111111111111111111111111111111111111111",
+        "method": "eth_signTypedData_v4",
+        "message": {
+          "domain": {
+            "chainId": 1
+          },
+          "types": {},
+          "message": {
+            "amount": "1000"
+          }
+        }
+      },
+      "signature": true,
+      "expected": {
+        "request_id": "eth_signTypedData_v4",
+        "origin": "https://merchant.example",
+        "network": "evm",
+        "action_type": "wallet_signature",
+        "account": "0x1111111111111111111111111111111111111111",
+        "payload": {
+          "method": "eth_signTypedData_v4",
+          "message": {
+            "domain": {
+              "chainId": 1
+            },
+            "types": {},
+            "message": {
+              "amount": "1000"
+            }
+          }
+        },
+        "context": {
+          "chain_id": "1"
+        }
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "name": "bad_id",
+      "input": {
+        "request_id": "bad/id",
+        "origin": "https://merchant.example",
+        "chain_id": "1",
+        "transaction": {
+          "from": "0x1111111111111111111111111111111111111111",
+          "to": "0x2222222222222222222222222222222222222222",
+          "value": "0x1",
+          "gas": "0x5208",
+          "maxFeePerGas": "0xa",
+          "maxPriorityFeePerGas": "0x1"
+        }
+      }
+    },
+    {
+      "name": "bad_origin",
+      "input": {
+        "request_id": "fixture_001",
+        "origin": "file:///tmp/test",
+        "chain_id": "1",
+        "transaction": {
+          "from": "0x1111111111111111111111111111111111111111",
+          "to": "0x2222222222222222222222222222222222222222",
+          "value": "0x1",
+          "gas": "0x5208",
+          "maxFeePerGas": "0xa",
+          "maxPriorityFeePerGas": "0x1"
+        }
+      }
+    },
+    {
+      "name": "chain_zero",
+      "input": {
+        "request_id": "fixture_001",
+        "origin": "https://merchant.example",
+        "chain_id": "0",
+        "transaction": {
+          "from": "0x1111111111111111111111111111111111111111",
+          "to": "0x2222222222222222222222222222222222222222",
+          "value": "0x1",
+          "gas": "0x5208",
+          "maxFeePerGas": "0xa",
+          "maxPriorityFeePerGas": "0x1"
+        }
+      }
+    },
+    {
+      "name": "fractional_chain",
+      "input": {
+        "request_id": "fixture_001",
+        "origin": "https://merchant.example",
+        "chain_id": "1.2",
+        "transaction": {
+          "from": "0x1111111111111111111111111111111111111111",
+          "to": "0x2222222222222222222222222222222222222222",
+          "value": "0x1",
+          "gas": "0x5208",
+          "maxFeePerGas": "0xa",
+          "maxPriorityFeePerGas": "0x1"
+        }
+      }
+    },
+    {
+      "name": "leading_hex_zero",
+      "input": {
+        "request_id": "fixture_001",
+        "origin": "https://merchant.example",
+        "chain_id": "1",
+        "transaction": {
+          "from": "0x1111111111111111111111111111111111111111",
+          "to": "0x2222222222222222222222222222222222222222",
+          "value": "0x01",
+          "gas": "0x5208",
+          "maxFeePerGas": "0xa",
+          "maxPriorityFeePerGas": "0x1"
+        }
+      }
+    },
+    {
+      "name": "mixed_fees",
+      "input": {
+        "request_id": "fixture_001",
+        "origin": "https://merchant.example",
+        "chain_id": "1",
+        "transaction": {
+          "from": "0x1111111111111111111111111111111111111111",
+          "to": "0x2222222222222222222222222222222222222222",
+          "value": "0x1",
+          "gas": "0x5208",
+          "maxFeePerGas": "0xa",
+          "maxPriorityFeePerGas": "0x1",
+          "gasPrice": "0x1"
+        }
+      }
+    },
+    {
+      "name": "empty_creation",
+      "input": {
+        "request_id": "fixture_001",
+        "origin": "https://merchant.example",
+        "chain_id": "1",
+        "transaction": {
+          "from": "0x1111111111111111111111111111111111111111",
+          "value": "0x1",
+          "gas": "0x5208",
+          "maxFeePerGas": "0xa",
+          "maxPriorityFeePerGas": "0x1",
+          "data": "0x"
+        }
+      }
+    }
+  ]
+}

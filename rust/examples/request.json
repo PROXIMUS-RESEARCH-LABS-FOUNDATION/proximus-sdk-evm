@@ -1,0 +1,13 @@
+{
+  "request_id": "fixture_001",
+  "origin": "https://merchant.example",
+  "chain_id": "1",
+  "transaction": {
+    "from": "0x1111111111111111111111111111111111111111",
+    "to": "0x2222222222222222222222222222222222222222",
+    "value": "0x1",
+    "gas": "0x5208",
+    "maxFeePerGas": "0xa",
+    "maxPriorityFeePerGas": "0x1"
+  }
+}
