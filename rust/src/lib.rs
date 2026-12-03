@@ -4,3 +4,6 @@ mod core;
 mod evm;
 pub use core::*;
 pub use evm::*;
+
+mod protection;
+pub use protection::*;
