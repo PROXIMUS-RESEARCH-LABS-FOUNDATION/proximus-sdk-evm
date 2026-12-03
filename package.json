@@ -1,5 +1,5 @@
 {
-  "name": "@proximus/sdk-evm",
+  "name": "@proximuslabs/sdk-evm",
   "version": "0.2.0-alpha.2",
   "description": "Proximus evm API integration SDK - alpha",
   "type": "module",

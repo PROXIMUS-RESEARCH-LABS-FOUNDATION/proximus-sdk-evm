@@ -1,5 +1,5 @@
 // Run on your backend with real validated inputs. No signing or charging occurs.
-import { createEvmClient, requireAllow } from "@proximus/sdk-evm";
+import { createEvmClient, requireAllow } from "@proximuslabs/sdk-evm";
 
 const client = createEvmClient({
   apiKey: process.env.PROXIMUS_API_KEY,

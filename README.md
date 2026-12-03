@@ -1,6 +1,6 @@
 # Proximus EVM SDK
 
-`@proximus/sdk-evm` - `0.2.0-alpha.2`
+`@proximuslabs/sdk-evm` - `0.2.0-alpha.2`
 
 API-first integration foundation from PROXIMUS Research Labs Foundation. Use the hosted API or a gateway on your own infrastructure. This is an unaudited alpha, not a complete wallet, payment processor or security engine.
 
@@ -32,13 +32,13 @@ For hosted workflows, see [testing tutorials](https://www.proximus.sh/documentat
 Install the SDK in your application:
 
 ```sh
-npm install @proximus/sdk-evm@0.2.0-alpha.2
+npm install @proximuslabs/sdk-evm@0.2.0-alpha.2
 ```
 
 A direct public download is also available:
 
 ```sh
-npm install https://www.proximus.sh/sdk/proximus-sdk-evm-0.2.0-alpha.2.tgz
+npm install https://www.proximus.sh/sdk/proximuslabs-sdk-evm-0.2.0-alpha.2.tgz
 ```
 
 Create an API key in your PROXIMUS dashboard and pass it to the client. The SDK connects to `https://api.proximus.sh` by default. Customers do not deploy the security engine.
@@ -46,7 +46,7 @@ Create an API key in your PROXIMUS dashboard and pass it to the client. The SDK 
 ## Server quickstart
 
 ```js
-import { createEvmClient, requireAllow } from "@proximus/sdk-evm";
+import { createEvmClient, requireAllow } from "@proximuslabs/sdk-evm";
 
 const client = createEvmClient({
   apiKey: process.env.PROXIMUS_API_KEY,
@@ -73,7 +73,7 @@ console.log(review.verdict);
 `evmSignatureAction(...)` and `client.reviewSignature(...)` accept `personal_sign` hex bytes or `eth_signTypedData_v4` JSON. Typed-data domain/chain consistency still needs application validation; this alpha does not sign messages or intercept every provider method.
 
 ```js
-import { reviewAndSendTransaction } from "@proximus/sdk-evm";
+import { reviewAndSendTransaction } from "@proximuslabs/sdk-evm";
 // reviewer calls YOUR authenticated backend. No Proximus secret here.
 const { result: transactionHash } = await reviewAndSendTransaction(
   payment, window.ethereum, reviewer,
