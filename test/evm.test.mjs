@@ -1,9 +1,10 @@
+import {authorization} from './authorization.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { evmAction, evmSignatureAction, reviewAndSendTransaction } from '../dist/esm/index.js';
 const account = '0x' + '12'.repeat(20);
 const input = { requestId: 'evm_1', origin: 'https://wallet.test', chainId: '1', transaction: { from: account, to: '0x' + '34'.repeat(20), value: '0x2386f26fc10000' } };
-const reviewer = async action => ({ ok: true, request_id: action.request_id, environment: 'sandbox', analysis_status: 'completed', verdict: 'allow', risk_score: 0 });
+const reviewer = async action => authorization(action);
 test('preserves chain ID precision and hex quantities', () => {
   assert.equal(evmAction({ ...input, chainId: '9007199254740993' }).context.chain_id, '9007199254740993');
   for (const value of ['1000', '0x00', '-1', '0x-1', 10]) assert.throws(() => evmAction({ ...input, transaction: { ...input.transaction, value } }));
