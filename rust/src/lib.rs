@@ -7,3 +7,6 @@ pub use evm::*;
 
 mod protection;
 pub use protection::*;
+
+mod payment;
+pub use payment::*;
