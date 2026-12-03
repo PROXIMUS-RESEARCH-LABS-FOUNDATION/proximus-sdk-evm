@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 PROXIMUS Research Labs Foundation
 export * from "./core.js";
+export * from "./payment.js";
 import { createClient, integer, ProximusError, reviewAndExecute, snapshot, validateAction, type ClientOptions, type Json, type RequestOptions, type Reviewer, type ReviewAction } from "./core.js";
 export interface EvmTransaction { from: string; to?: string; value?: string; data?: string; gas?: string; gasPrice?: string; maxFeePerGas?: string; maxPriorityFeePerGas?: string; nonce?: string }
 export interface EvmPayment { requestId: string; origin: string; chainId: string | bigint; transaction: EvmTransaction }

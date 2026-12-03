@@ -55,5 +55,8 @@
   "bugs": {
     "url": "https://github.com/PROXIMUS-RESEARCH-LABS-FOUNDATION/proximus-sdk-evm/issues"
   },
-  "homepage": "https://www.proximus.sh/documentation/sdk-evm"
+  "homepage": "https://www.proximus.sh/documentation/sdk-evm",
+  "dependencies": {
+    "decimal.js": "10.6.0"
+  }
 }
