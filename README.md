@@ -43,7 +43,7 @@ console.log(review.verdict);
 
 ## Transactions and wallets
 
-`evmAction(input)` builds an unsigned transaction review. Values and fee fields use canonical RPC hex quantities (wei); chain IDs use exact decimal strings or bigint. Contract creation uses calldata without `to`. Calldata is submitted unchanged, including actual token-approval calls; the alpha does not decode arbitrary contract ABIs or simulate transactions.
+`evmAction(input)` builds an unsigned transaction review. Values and fee fields use canonical RPC hex quantities (wei); chain IDs use exact decimal strings or bigint. Contract creation uses calldata without `to`. Calldata is submitted unchanged, including token approvals. The hosted engine decodes selected token/operator approvals and supports full call traces with state differences through configured RPC providers. Require `external_state` when simulation is part of your approval policy. Unknown effects and internal execution can remain incomplete. Tracing is not a contract audit, and the local SDK does not execute or simulate EVM code.
 
 `evmSignatureAction(...)` and `client.reviewSignature(...)` accept `personal_sign` hex bytes or `eth_signTypedData_v4` JSON. Typed-data domain/chain consistency still needs application validation; this alpha does not sign messages or intercept every provider method.
 
