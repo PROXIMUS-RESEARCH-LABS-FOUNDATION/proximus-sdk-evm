@@ -50,3 +50,7 @@ A Sandbox review key does not switch a wallet to a blockchain testnet. No real p
 ## Contributing
 
 Examples, documentation improvements and bug reports are welcome. See the repository's [contribution guide](../CONTRIBUTING.md).
+
+## Licensing scope
+
+See [LICENSING.md](LICENSING.md) for the effective boundary, the Anthropic group exclusion and restrictions on commercial AI-data use. Existing grants and third-party rights remain effective. Covered Material is source-available.

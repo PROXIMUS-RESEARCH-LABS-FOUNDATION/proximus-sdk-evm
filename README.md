@@ -90,7 +90,7 @@ Your backend must authenticate the app user, verify their ownership/permissions,
 
 ## Language packages
 
-All six SDK products are available in TypeScript, Go, Python and Rust under Apache 2.0. The TypeScript package stays at the repository root. Each language has typed feature inputs, guarded execution, exact amounts, hosted/self-hosted URLs, examples and loopback HTTP tests.
+All six SDK products are available in TypeScript, Go, Python and Rust with licensing scope described in `LICENSING.md`. The TypeScript package stays at the repository root. Each language has typed feature inputs, guarded execution, exact amounts, hosted/self-hosted URLs, examples and loopback HTTP tests.
 
 | Language | Package and setup |
 | --- | --- |
@@ -111,7 +111,7 @@ Bug reports, examples and pull requests are welcome. Read [CONTRIBUTING.md](CONT
 
 ## License
 
-Copyright 2026 PROXIMUS Research Labs Foundation. The SDK is licensed under Apache 2.0, which permits integration, modification and commercial use subject to its terms. The license grants permission to use the code, it does not transfer copyright or grant rights to PROXIMUS trademarks. Hosted services have separate access and pricing terms. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+Copyright 2026 PROXIMUS Research Labs Foundation. See [LICENSE](LICENSE), [LICENSING.md](LICENSING.md) and [LEGACY-LICENSE](LEGACY-LICENSE) for current and legacy terms. Ordinary commercial SDK integration remains free for parties outside the Anthropic exclusion. Commercial AI training and dataset resale require separate permission for Covered Material. Hosted services have separate access and pricing terms.
 
 ## Payment fee estimates
 
@@ -120,3 +120,7 @@ Use `estimatePaymentFees` to calculate the PROXIMUS curve, partner fees and a ne
 The same workflow is available as `estimate_payment_fees` and `prepare_and_execute_payment` in Python and Rust, and `EstimatePaymentFees` and `PrepareAndExecutePayment` in Go. Amounts use integer strings. The estimate does not sign a transaction or collect a payment.
 
 See [payment integration](https://www.proximus.sh/documentation/sdk-payment-integration) for arguments, return values, examples and supported execution responsibilities.
+
+## Licensing scope
+
+See [LICENSING.md](LICENSING.md) for the effective boundary, the Anthropic group exclusion and restrictions on commercial AI-data use. Existing grants and third-party rights remain effective. Covered Material is source-available.
